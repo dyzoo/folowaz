@@ -5,10 +5,12 @@ import { usePathname } from "next/navigation";
 
 export default function PageLoader() {
   const pathname = usePathname();
+  const isAdPage = pathname === "/ads";
   const [loadedPath, setLoadedPath] = useState(null);
-  const loading = loadedPath !== pathname;
+  const loading = !isAdPage && loadedPath !== pathname;
 
   useEffect(() => {
+    if (isAdPage) return;
     const root = document.documentElement;
     const previousOverflow = document.body.style.overflow;
     root.classList.add("page-loading");
@@ -25,7 +27,7 @@ export default function PageLoader() {
       root.classList.remove("page-loading");
       document.body.style.overflow = previousOverflow;
     };
-  }, [pathname]);
+  }, [pathname, isAdPage]);
 
   if (!loading) return null;
 
