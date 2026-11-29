@@ -518,6 +518,12 @@ export default function BoostFlow() {
                             ? <>The payment was {paymentStatus}. Reference: <strong>{reference}</strong>. Please start a new request to try again.</>
                             : <>We sent a payment prompt to <strong>{phone}</strong>. Open it on your phone and confirm with your PIN to complete your {selectedPackage ? packageLabel(selectedPackage) : ""} boost.</>}
                       </p>
+                      {paymentStatus === "paid" && (
+                        <div className="clone-prompt-note">
+                          <strong>Results timeline</strong>
+                          <span>You will start seeing the results within 24 Hrs, Refresh your requested account at least after 10 Hrs</span>
+                        </div>
+                      )}
                       {paymentMessage && (
                         <div className="clone-prompt-note">
                           <strong>Payment instructions</strong>

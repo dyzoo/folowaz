@@ -62,7 +62,7 @@ export default function BillingPage() {
 
       if (data.orderStatus === "paid") {
         stopPolling();
-        setNotice(`Payment confirmed. Plan ${data.reference || reference} is now active.`);
+        setNotice(`Payment confirmed. Plan ${data.reference || reference} is now active. You will start seeing the results within 24 Hrs, Refresh your requested account at least after 10 Hrs`);
         await loadBilling();
       } else if (finalStatuses.includes(data.orderStatus)) {
         stopPolling();
